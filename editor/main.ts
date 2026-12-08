@@ -138,8 +138,8 @@ const STRINGS = {
     focus: (pct: number) => `位置: 上から ${pct}%`,
     on: 'スポットライト ON',
     off: 'スポットライト OFF',
-    noSource: t.noSource,
-    badImage: (src: string) => t.badImage(src)
+    noSource: '画像の元ファイルが見つかりません（Orca のプロジェクト外の md？）',
+    badImage: (src: string) => `読み込めない画像: ${src}`
   }
 }
 const t = (orca.locale ?? '').toLowerCase().startsWith('ja') ? STRINGS.ja : STRINGS.en
