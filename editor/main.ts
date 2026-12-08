@@ -109,11 +109,41 @@ const hud = document.createElement('div')
 hud.id = 'hud'
 document.body.append(content, spot, hud)
 
-const HELP =
-  'j/↓ 次の行   k/↑ 前の行\n' +
-  '[ ] 光る幅   , . グラデーション\n' +
-  '- = 暗さ     ; \' 位置\n' +
-  'f スポット切替   ? このヘルプ'
+// ---- Strings (English, or Japanese when Orca's UI language is Japanese) --------------------
+const STRINGS = {
+  en: {
+    help:
+      'j/↓ next line   k/↑ previous line\n' +
+      '[ ] band width   , . fade\n' +
+      '- = dimming      ; \' position\n' +
+      'f spotlight on/off   ? this help',
+    bright: (n: number) => `Band width: ${n} line${n === 1 ? '' : 's'}`,
+    fade: (n: number) => `Fade: ${n} lines`,
+    dim: (pct: number) => `Dimming: ${pct}%`,
+    focus: (pct: number) => `Position: ${pct}% from top`,
+    on: 'Spotlight on',
+    off: 'Spotlight off',
+    noSource: 'Image source file not found (is this file outside your Orca projects?)',
+    badImage: (src: string) => `Cannot load image: ${src}`
+  },
+  ja: {
+    help:
+      'j/↓ 次の行   k/↑ 前の行\n' +
+      '[ ] 光る幅   , . グラデーション\n' +
+      '- = 暗さ     ; \' 位置\n' +
+      'f スポット切替   ? このヘルプ',
+    bright: (n: number) => `光る幅: ${n} 行`,
+    fade: (n: number) => `グラデーション: ${n} 行`,
+    dim: (pct: number) => `暗さ: ${pct}%`,
+    focus: (pct: number) => `位置: 上から ${pct}%`,
+    on: 'スポットライト ON',
+    off: 'スポットライト OFF',
+    noSource: t.noSource,
+    badImage: (src: string) => t.badImage(src)
+  }
+}
+const t = (orca.locale ?? '').toLowerCase().startsWith('ja') ? STRINGS.ja : STRINGS.en
+const HELP = t.help
 
 let hudTimer = 0
 function flash(text: string, ms = 1600) {
@@ -401,47 +431,47 @@ window.addEventListener('keydown', (e) => {
       break
     case ']': {
       const bright = clamp(s.bright + 1, 1, 9)
-      change({ bright }, `光る幅: ${bright} 行`)
+      change({ bright }, t.bright(bright))
       break
     }
     case '[': {
       const bright = clamp(s.bright - 1, 1, 9)
-      change({ bright }, `光る幅: ${bright} 行`)
+      change({ bright }, t.bright(bright))
       break
     }
     case '.': {
       const fade = clamp(round(s.fade + 0.5), 0, 8)
-      change({ fade }, `グラデーション: ${fade} 行`)
+      change({ fade }, t.fade(fade))
       break
     }
     case ',': {
       const fade = clamp(round(s.fade - 0.5), 0, 8)
-      change({ fade }, `グラデーション: ${fade} 行`)
+      change({ fade }, t.fade(fade))
       break
     }
     case '=':
     case '+': {
       const dim = clamp(round(s.dim + 0.05), 0.1, 0.97)
-      change({ dim }, `暗さ: ${Math.round(dim * 100)}%`)
+      change({ dim }, t.dim(Math.round(dim * 100)))
       break
     }
     case '-': {
       const dim = clamp(round(s.dim - 0.05), 0.1, 0.97)
-      change({ dim }, `暗さ: ${Math.round(dim * 100)}%`)
+      change({ dim }, t.dim(Math.round(dim * 100)))
       break
     }
     case "'": {
       const focus = clamp(round(s.focus + 0.05), 0.2, 0.8)
-      change({ focus }, `位置: 上から ${Math.round(focus * 100)}%`)
+      change({ focus }, t.focus(Math.round(focus * 100)))
       break
     }
     case ';': {
       const focus = clamp(round(s.focus - 0.05), 0.2, 0.8)
-      change({ focus }, `位置: 上から ${Math.round(focus * 100)}%`)
+      change({ focus }, t.focus(Math.round(focus * 100)))
       break
     }
     case 'f':
-      change({ on: !s.on }, s.on ? 'スポットライト OFF' : 'スポットライト ON')
+      change({ on: !s.on }, s.on ? t.off : t.on)
       break
     case '?':
       flash(HELP, 5000)
@@ -483,7 +513,7 @@ async function loadImages(text: string, seq: number) {
   try {
     const { found } = (await bridge.request('doc.locate', doc)) as { found: boolean }
     if (!found) {
-      for (const img of imgs) img.title = '画像の元ファイルが見つかりません（Orca のプロジェクト外の md？）'
+      for (const img of imgs) img.title = t.noSource
       return
     }
   } catch {
@@ -503,7 +533,7 @@ async function loadImages(text: string, seq: number) {
     }
     if (seq !== renderSeq) return
     if (!data) {
-      img.title = `読み込めない画像: ${src}`
+      img.title = t.badImage(src)
       continue
     }
     await new Promise<void>((resolve) => {

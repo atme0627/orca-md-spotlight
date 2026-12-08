@@ -1,41 +1,45 @@
 # Spotlight (Orca plugin)
 
-Markdown を読むためのスポットライト付きビューア。フォーカス行を明るく、上下をグラデーションで落とし、それより外側を暗くする。数式（KaTeX）とローカル画像にも対応している。
+English | [日本語](README.ja.md)
 
-## 使い方
+A Markdown reader for [Orca](https://orca.dev) with a reading spotlight. The line you are reading stays bright, the lines around it fade out, and the rest of the page is dimmed. Your eyes stay at one height while the text moves past, which helps if you lose your place or reread lines in long documents.
 
-`.md` を開き、エディタ上部のビュー切り替えで **Spotlight** を選ぶ。フレームを一度クリックしてからキーで操作する。
+It also renders math with KaTeX and shows local images.
 
-| キー | 動作 |
+## Usage
+
+Open a `.md` file and pick **Spotlight** in the view toggle at the top of the editor. Click inside the view once, then use the keys:
+
+| Key | Action |
 | --- | --- |
-| `j` / `↓` | 次の行をフォーカス位置へ送る |
-| `k` / `↑` | 前の行へ戻す |
-| `[` / `]` | 光る幅（行数、1〜9） |
-| `,` / `.` | グラデーションの幅（行数、0.5 刻み） |
-| `-` / `=` | 暗さ |
-| `;` / `'` | フォーカスの高さ（画面の上から何%か） |
-| `f` | スポットライトの ON/OFF |
-| `?` | キー一覧を表示 |
+| `j` / `↓` | Move the next line to the focus position |
+| `k` / `↑` | Move back one line |
+| `[` / `]` | Width of the bright band (1–9 lines) |
+| `,` / `.` | Width of the fade (in 0.5-line steps) |
+| `-` / `=` | Dimming strength |
+| `;` / `'` | Height of the focus line (percent from the top) |
+| `f` | Turn the spotlight on or off |
+| `?` | Show the key list |
 
-設定はプラグインの保存領域に保存され、次に開いたときも引き継がれる。読んでいた位置も文書ごとに保存されるので、タブを切り替えても元の位置に戻る。
+When you scroll with the mouse or trackpad, the band snaps to the line nearest the focus position. Your settings are saved and kept the next time you open a file. Your reading position is saved per document, so switching tabs brings you back to where you were.
 
-## 数式と画像
+The in-view text follows Orca's UI language (English or Japanese).
 
-- `$...$`（インライン）と `$$...$$`（ディスプレイ）を KaTeX で描画する。`$5` のような金額は数式として扱わない。
-- 画像は worker（`worker/main.ts`）が読み込む。エディタは自分のファイルパスを知らないため、Orca に登録されたプロジェクト／ワークスペースの中から同じ内容の md ファイルを探し、そこからの相対パスで画像を読む。Orca のプロジェクト外にある md では画像が出ない。
+## Math and images
 
-## インストール
+- `$...$` (inline) and `$$...$$` (display) are rendered with KaTeX. Amounts such as `$5` are left as text.
+- Images are loaded by the plugin's worker (`worker/main.ts`). Orca doesn't tell a custom editor which file it shows, so the worker looks through your Orca projects and workspaces for the Markdown file with the same content, then reads images relative to it. Images don't load for Markdown files outside your Orca projects. The worker reads only Markdown and image files.
+
+## Install
 
 ```sh
 orca plugin install atme0627/orca-md-spotlight
 ```
 
-コードを実行するプラグインなので、表示される fingerprint を付けて `--approve <fingerprint>` で再実行する。画像の読み込みのために worker（Node.js プロセス）を使うので、承認時に表示される権限を確認すること。
+The plugin runs code, so Orca asks you to approve it: run the command again with the `--approve <fingerprint>` it prints. To load images it runs a worker (a Node.js process with your user's access), so check the access listed before you approve.
 
-開発時はフォルダを直接読み込める: `orca plugin dev load <このフォルダ>`
+For development, load the folder directly: `orca plugin dev load <this folder>`
 
-同梱ライブラリ: marked 15.0.12（MIT）、KaTeX 0.16.22（MIT、フォントは `katex-css.js` に埋め込み済み）。
+## License
 
-## ライセンス
-
-MIT（`LICENSE` を参照）。同梱ライブラリはそれぞれのライセンスに従う。
+MIT (see `LICENSE`). Bundled libraries keep their own licenses: marked 15.0.12 (MIT) and KaTeX 0.16.22 (MIT, fonts embedded in `katex-css.js`).
