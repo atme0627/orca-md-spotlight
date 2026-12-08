@@ -32,5 +32,7 @@
     {
       "kind": "workspace:read"
     }
-  ]
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/atme0627/orca-md-spotlight"
 }

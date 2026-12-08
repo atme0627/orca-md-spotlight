@@ -35,3 +35,7 @@ orca plugin install atme0627/orca-md-spotlight
 開発時はフォルダを直接読み込める: `orca plugin dev load <このフォルダ>`
 
 同梱ライブラリ: marked 15.0.12（MIT）、KaTeX 0.16.22（MIT、フォントは `katex-css.js` に埋め込み済み）。
+
+## ライセンス
+
+MIT（`LICENSE` を参照）。同梱ライブラリはそれぞれのライセンスに従う。
