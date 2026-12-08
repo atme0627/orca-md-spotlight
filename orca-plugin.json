@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 2,
+  "id": "md-spotlight",
+  "name": "Spotlight",
+  "version": "0.2.0",
+  "description": "Markdown reader with a reading spotlight, math (KaTeX) and local images.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "md-spotlight",
+        "title": "Spotlight",
+        "extensions": [
+          ".md",
+          ".markdown"
+        ],
+        "entry": "editor/main.ts",
+        "frame": "isolated",
+        "priority": "option"
+      }
+    ]
+  },
+  "main": "worker/main.ts",
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    }
+  ]
+}
