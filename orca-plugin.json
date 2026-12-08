@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "md-spotlight",
   "name": "Spotlight",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Markdown reader with a reading spotlight, math (KaTeX) and local images.",
   "engines": {
     "orca": ">=1.4.248"
@@ -34,5 +34,26 @@
     }
   ],
   "license": "MIT",
-  "repository": "https://github.com/atme0627/orca-md-spotlight"
+  "repository": "https://github.com/atme0627/orca-md-spotlight",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Spotlight in a dark theme: one paragraph line is bright, the lines around it fade, and the rest of the page is dimmed."
+  },
+  "screenshots": [
+    {
+      "path": "images/1-dark-help.png",
+      "alt": "Dark theme with the key list shown in the corner.",
+      "caption": "One line stays bright while the rest fades. Press ? for the key list."
+    },
+    {
+      "path": "images/2-light.png",
+      "alt": "Light theme with the spotlight on a paragraph next to a display equation.",
+      "caption": "Works in light themes, with KaTeX math."
+    },
+    {
+      "path": "images/3-band-3-lines.png",
+      "alt": "Dark theme with a three-line bright band.",
+      "caption": "Widen the bright band with ] and narrow it with [."
+    }
+  ]
 }

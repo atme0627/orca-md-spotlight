@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" viewBox="0 0 560 260" font-family="Helvetica, Arial, sans-serif">
+  <rect width="560" height="260" fill="#f6f8fa" rx="10"/>
+  <!-- Ellipse: center (280,130), a = 200, b = 100; the Sun sits at the focus (453,130). -->
+  <!-- Two wedges from the Sun, drawn to suggest equal areas swept in equal times. -->
+  <path d="M453,130 L433,66 A200,100 0 0 1 433,194 Z" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <path d="M453,130 L82,116 A200,100 0 0 0 82,144 Z" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <ellipse cx="280" cy="130" rx="200" ry="100" fill="none" stroke="#57606a" stroke-width="2.5"/>
+  <line x1="280" y1="130" x2="480" y2="130" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="453" cy="130" r="15" fill="#ffd33d" stroke="#bf8700" stroke-width="2"/>
+  <circle cx="107" cy="130" r="4" fill="#8c959f"/>
+  <circle cx="348" cy="36" r="9" fill="#0969da"/>
+  <g font-size="14" fill="#57606a" text-anchor="middle">
+    <text x="505" y="160">Sun</text>
+    <text x="150" y="104">empty focus</text>
+    <text x="348" y="22">planet</text>
+    <text x="300" y="122">a</text>
+    <text x="280" y="250">equal areas in equal times</text>
+  </g>
+</svg>

@@ -2,6 +2,8 @@
 
 English | [日本語](README.ja.md)
 
+![Spotlight dims everything except the line you are reading](images/cover.png)
+
 A Markdown reader for [Orca](https://orca.dev) with a reading spotlight. The line you are reading stays bright, the lines around it fade out, and the rest of the page is dimmed. Your eyes stay at one height while the text moves past, which helps if you lose your place or reread lines in long documents.
 
 It also renders math with KaTeX and shows local images.
@@ -29,6 +31,10 @@ The in-view text follows Orca's UI language (English or Japanese).
 
 - `$...$` (inline) and `$$...$$` (display) are rendered with KaTeX. Amounts such as `$5` are left as text.
 - Images are loaded by the plugin's worker (`worker/main.ts`). Orca doesn't tell a custom editor which file it shows, so the worker looks through your Orca projects and workspaces for the Markdown file with the same content, then reads images relative to it. Images don't load for Markdown files outside your Orca projects. The worker reads only Markdown and image files.
+
+## Sample
+
+`sample/sample.md` is a short text about planetary orbits with math and a figure. Open it in Spotlight to try the keys.
 
 ## Install
 
